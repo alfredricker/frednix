@@ -141,7 +141,7 @@
       c = "clear";
       q = "exit";
       temp = "cd /tmp/";
-      fl-dir = "cd ~/.local/share/wineprefixes/fl-studio/drive_c"
+      fl-dir = "cd ~/.local/share/wineprefixes/fl-studio/drive_c";
       # Nix
       cleanup = "sudo nix-collect-garbage --delete-older-than 1d";
       listgen = "sudo nix-env -p /nix/var/nix/profiles/system --list-generations";

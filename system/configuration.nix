@@ -51,7 +51,7 @@
   # (lower CPU overhead for FL Studio / Windows plugins under Wine).
   boot.kernelModules = [ "ntsync" ];
   services.udev.extraRules = ''
-    KERNEL=="ntsync", MODE="0660", TAG+="uaccess"
+    KERNEL=="ntsync", GROUP="audio", MODE="0660"
   '';
 
   # --- NIXPKGS ---
