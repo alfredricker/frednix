@@ -96,6 +96,49 @@ in
         };
       }
       {
+        # FL STUDIO (Wine via xwayland-satellite). Wine flags the maximized
+        # main window as fullscreen, and niri draws floating windows *under*
+        # fullscreen ones, so FL's dialogs opened hidden behind it. Deny the
+        # fullscreen request and maximize the column instead.
+        matches = [
+          {
+            app-id = "^fl64\\.exe$";
+            title = "FL Studio 20[0-9][0-9]";
+          }
+        ];
+        open-fullscreen = false;
+        open-maximized = true;
+        # Square, unclipped: keeps FL's drawn edges where Wine thinks they are.
+        geometry-corner-radius = {
+          top-left = 0.0;
+          top-right = 0.0;
+          bottom-left = 0.0;
+          bottom-right = 0.0;
+        };
+        clip-to-geometry = false;
+      }
+      {
+        # Every other FL window: dialogs, plugin windows, and bridged plugins
+        # (ilbridge / ILMinihostBridge64 run as separate processes). Float them
+        # and give them focus so they open on top, not behind the main window.
+        matches = [ { app-id = "(?i)^(fl64|ilbridge|ilminihostbridge64)\\.exe$"; } ];
+        excludes = [
+          {
+            app-id = "^fl64\\.exe$";
+            title = "FL Studio 20[0-9][0-9]";
+          }
+        ];
+        open-floating = true;
+        open-focused = true;
+        geometry-corner-radius = {
+          top-left = 0.0;
+          top-right = 0.0;
+          bottom-left = 0.0;
+          bottom-right = 0.0;
+        };
+        clip-to-geometry = false;
+      }
+      {
         matches = [
           { app-id = "^Slack$"; }
           { app-id = "^org\.gnome\.Nautilus$"; }
