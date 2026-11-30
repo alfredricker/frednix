@@ -11,6 +11,8 @@
 #   fl-wine winecfg
 #   fl-wine winetricks corefonts
 #
+# If ilbridge/wineserver linger after closing FL: `fl-kill`.
+#
 # In FL: Options → Audio settings → Device → "WineASIO". Buffer size is set by
 # PipeWire's quantum (e.g. `pw-metadata -n settings 0 clock.force-quantum 128`).
 let
@@ -74,6 +76,13 @@ let
     exec "$@"
   '';
 
+  # Kill everything running in the FL prefix (FL64, ilbridge, winedevice,
+  # wineserver) — plugin bridges sometimes outlive FL itself.
+  fl-kill = pkgs.writeShellScriptBin "fl-kill" ''
+    ${env}
+    wineserver -k
+  '';
+
   fl-studio-setup = pkgs.writeShellScriptBin "fl-studio-setup" ''
     set -e
     ${env}
@@ -108,6 +117,7 @@ in
     fl-studio
     fl-studio-setup
     fl-wine
+    fl-kill
     wineasio # provides `wineasio-settings` GUI
   ];
 
