@@ -48,7 +48,8 @@ in
     tor-browser
 
     # gaming
-    prismlauncher # modded minecraft launcher
+    modrinth-app # minecraft modding launcher
+    jdk25 # java lib for minecraft on nix
 
     # music
     picard # metadata gui
