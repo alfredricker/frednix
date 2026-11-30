@@ -43,8 +43,13 @@ in
     slack
     bitwarden-desktop # password manager
     signal-desktop # messenger
+
     # tor
     tor-browser
+
+    # gaming
+    prismlauncher # modded minecraft launcher
+
     # music
     picard # metadata gui
     beets # metadata cli
@@ -55,6 +60,7 @@ in
     audacity # audio editing and sampling
     # digital art
     krita
+
     # ai
     codex # openai codex cli, via codex-cli-nix flake (updates faster than nixpkgs)
     claude-code # using a flake
@@ -63,6 +69,7 @@ in
     poppler-utils # allows reading of pdf files
     # agent cli that can connect to openrouter
     opencode
+
     # media sync for servers
     rsync
     cloudflared # cloudflare daemon for managing domains
