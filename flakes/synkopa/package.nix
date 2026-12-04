@@ -100,10 +100,12 @@ stdenv.mkDerivation (finalAttrs: {
   # On every start the app writes a `synkopa` CLI launcher into ~/.local/bin pointing at
   # its own store path; that shadows the profile and goes stale after updates. WAVE_CLI_DIR
   # moves it to a cache dir put on PATH for the app's children only, so the app still sees it.
+  # No WEBKIT_* renderer variables here: Synkopa picks the WebKitGTK renderer itself at
+  # startup (shared-memory compositing + synchronous overflow scrolling on 2.52+, see
+  # app/src/plugin_loop.rs) and treats any such variable as a user override that skips it.
   postFixup = ''
     makeShellWrapper $out/bin/.wave-app-unwrapped $out/bin/synkopa-app \
       "''${gappsWrapperArgs[@]}" \
-      --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1 \
       --run 'export WAVE_CLI_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/synkopa/cli"; export PATH="$WAVE_CLI_DIR:$PATH"'
     ln -s synkopa-app $out/bin/wave-app
 
