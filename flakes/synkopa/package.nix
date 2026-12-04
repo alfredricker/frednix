@@ -10,6 +10,7 @@
   dpkg,
   autoPatchelfHook,
   wrapGAppsHook3,
+  makeShellWrapper,
   alsa-lib,
   cairo,
   dbus,
@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     dpkg
     autoPatchelfHook
     wrapGAppsHook3
+    makeShellWrapper
   ];
 
   buildInputs = [
@@ -78,23 +80,34 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out
     cp -r usr/* $out/
 
-    # Tauri resolves its resource dir as <exe>/../lib/<productName>; keep that layout.
-    # The bundled ONNX Runtime is dlopened from $out/lib/Synkopa/ort.
-    mv $out/bin/wave-app $out/bin/synkopa
-    ln -s synkopa $out/bin/wave-app
+    # Tauri resolves its resource dir as <exe>/../lib/<productName>, so the real
+    # binary stays in bin/. The bundled ONNX Runtime is dlopened from lib/Synkopa/ort.
+    mv $out/bin/wave-app $out/bin/.wave-app-unwrapped
 
     substituteInPlace $out/share/applications/Synkopa.desktop \
-      --replace-fail "Exec=wave-app" "Exec=synkopa" \
+      --replace-fail "Exec=wave-app" "Exec=synkopa-app %f" \
       --replace-fail "Categories=" "Categories=AudioVideo;Audio;Midi;"
 
     runHook postInstall
   '';
 
-  preFixup = ''
-    gappsWrapperArgs+=(
-      # WebKitGTK's DMA-BUF renderer shows a blank window on some GPU/Wayland setups.
-      --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1
-    )
+  # Wrapped by hand: the GUI needs a shell wrapper (see below), and the CLI gets its own.
+  dontWrapGApps = true;
+
+  # Command names follow upstream: `synkopa` is the CLI (its docs, scripts and MCP setup
+  # call it that) and the window is the app (here `synkopa-app`, upstream's `wave-app`).
+  #
+  # On every start the app writes a `synkopa` CLI launcher into ~/.local/bin pointing at
+  # its own store path; that shadows the profile and goes stale after updates. WAVE_CLI_DIR
+  # moves it to a cache dir put on PATH for the app's children only, so the app still sees it.
+  postFixup = ''
+    makeShellWrapper $out/bin/.wave-app-unwrapped $out/bin/synkopa-app \
+      "''${gappsWrapperArgs[@]}" \
+      --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1 \
+      --run 'export WAVE_CLI_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/synkopa/cli"; export PATH="$WAVE_CLI_DIR:$PATH"'
+    ln -s synkopa-app $out/bin/wave-app
+
+    makeShellWrapper $out/bin/.wave-app-unwrapped $out/bin/synkopa --add-flags --cli
   '';
 
   meta = {
@@ -103,6 +116,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.agpl3Only;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     platforms = [ "x86_64-linux" ];
-    mainProgram = "synkopa";
+    mainProgram = "synkopa-app";
   };
 })

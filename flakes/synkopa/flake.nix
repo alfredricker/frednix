@@ -17,7 +17,7 @@
 
       apps.${system}.default = {
         type = "app";
-        program = "${self.packages.${system}.synkopa}/bin/synkopa";
+        program = "${self.packages.${system}.synkopa}/bin/synkopa-app";
       };
 
       overlays.default = final: prev: {
