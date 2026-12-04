@@ -90,7 +90,10 @@ in
         opacity = 0.95;
       }
       {
-        matches = [ { app-id = "^looking-glass-client$"; } ];
+        matches = [
+          { app-id = "^looking-glass-client$"; }
+          { app-id = "^synkopa$"; }
+        ];
         default-column-width = {
           proportion = 0.95;
         };

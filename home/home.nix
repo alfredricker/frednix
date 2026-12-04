@@ -20,6 +20,7 @@ in
     ./programs/vscode.nix
     ./programs/fl-studio.nix
     ./programs/yabridge.nix
+    ./programs/splice.nix
   ];
 
   home.username = "fred";
