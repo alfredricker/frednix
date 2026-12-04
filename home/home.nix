@@ -19,6 +19,7 @@ in
     ./programs/nvim.nix
     ./programs/vscode.nix
     ./programs/fl-studio.nix
+    ./programs/yabridge.nix
   ];
 
   home.username = "fred";

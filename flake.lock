@@ -511,7 +511,8 @@
         "nixpkgs": "nixpkgs_4",
         "nixvim": "nixvim",
         "sandhouse": "sandhouse",
-        "stylix": "stylix"
+        "stylix": "stylix",
+        "synkopa": "synkopa"
       }
     },
     "sandhouse": {
@@ -566,6 +567,22 @@
         "repo": "stylix",
         "type": "github"
       }
+    },
+    "synkopa": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./flakes/synkopa",
+        "type": "path"
+      },
+      "original": {
+        "path": "./flakes/synkopa",
+        "type": "path"
+      },
+      "parent": []
     },
     "systems": {
       "locked": {

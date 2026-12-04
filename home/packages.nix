@@ -59,6 +59,15 @@ in
     # music production - utilities
     crosspipe # PipeWire patchbay for routing audio/MIDI
     audacity # audio editing and sampling
+    synkopa # FL-style DAW (flakes/synkopa)
+    # music production - plugins (Synkopa on Linux: VST3 instruments, VST3/LV2 effects)
+    vital # wavetable synth, Serum-style
+    surge-xt # hybrid synth + Surge XT Effects, large factory library
+    odin2 # analog-style poly synth
+    dragonfly-reverb # hall/room/plate/early-reflection reverbs
+    airwindows-lv2 # huge effect collection (Galactic reverb, consoles, tape)
+    lsp-plugins # EQs, compressors, limiters, analyzers
+    chow-tape-model # tape saturation
     # digital art
     krita
 
