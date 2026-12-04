@@ -51,12 +51,16 @@ let
         wineboot --init
         wineserver --wait
       fi
-      # Splice finds Serum 2's preset folder through the key Serum 2's installer
-      # writes; Serum itself lives in the yabridge prefix, so set it here too.
-      marker="$WINEPREFIX/.serum2-presets-registered"
+      # One-time prefix settings; bump the marker's number when adding one.
+      #  - Splice finds Serum 2's preset folder through the key Serum 2's installer
+      #    writes; Serum itself lives in the yabridge prefix, so set it here too.
+      #  - Without an X11 tray (niri has none) Wine draws Splice's tray icon in a
+      #    standalone always-on-top window; turn that window off.
+      marker="$WINEPREFIX/.prefix-setup-v2"
       if [ ! -f "$marker" ]; then
         wine reg add 'HKLM\Software\Wow6432Node\XferRecords\Serum2InstallerPrefs' \
           /v PresetsDir /t REG_SZ /d 'C:\users\'"$USER"'\Documents\Xfer\Serum 2 Presets' /f >/dev/null \
+          && wine reg add 'HKCU\Software\Wine\Explorer' /v ShowSystray /t REG_DWORD /d 0 /f >/dev/null \
           && touch "$marker"
         wineserver --wait
       fi
