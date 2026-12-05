@@ -92,7 +92,7 @@ in
       {
         matches = [
           { app-id = "^looking-glass-client$"; }
-          { app-id = "^synkopa$"; }
+          { app-id = "(?i)^synkopa$"; }
         ];
         default-column-width = {
           proportion = 0.95;

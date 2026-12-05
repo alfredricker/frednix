@@ -104,8 +104,11 @@ stdenv.mkDerivation (finalAttrs: {
   # startup (shared-memory compositing + synchronous overflow scrolling on 2.52+, see
   # app/src/plugin_loop.rs) and treats any such variable as a user override that skips it.
   postFixup = ''
+    # --argv0: GTK takes the window class (niri's app-id) from argv[0]; without it the
+    # window reports ".wave-app-unwrapped". Synkopa finds itself via /proc/self/exe.
     makeShellWrapper $out/bin/.wave-app-unwrapped $out/bin/synkopa-app \
       "''${gappsWrapperArgs[@]}" \
+      --argv0 synkopa \
       --run 'export WAVE_CLI_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/synkopa/cli"; export PATH="$WAVE_CLI_DIR:$PATH"'
     ln -s synkopa-app $out/bin/wave-app
 
