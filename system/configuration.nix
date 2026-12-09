@@ -17,9 +17,6 @@
     ./boot.nix
     ./programs.nix
     ./programs/steam.nix
-    ./virt/virt.nix
-    ./gpu-switch.nix
-    ./looking-glass.nix
     ./navidrome.nix
     inputs.musnix.nixosModules.musnix
   ];
@@ -69,7 +66,6 @@
 
   # --- VIRTUALISATION ---
   virtualisation.docker.enable = true;
-  # libvirtd + KVM config is in programs/virt.nix
 
   # --- BLUETOOTH ---
   hardware.bluetooth.enable = true;
@@ -144,7 +140,6 @@
   networking.networkmanager.enable = true;
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
-  networking.firewall.interfaces."virbr0".allowedUDPPorts = [ 4010 ];
 
   # Set your time zone (fallback; automatic-timezoned overrides this based on location).
   time.timeZone = lib.mkDefault "America/Los_Angeles";
@@ -190,7 +185,6 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    scream
     wget
     tcpdump
     kitty

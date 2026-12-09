@@ -91,7 +91,6 @@ in
       }
       {
         matches = [
-          { app-id = "^looking-glass-client$"; }
           { app-id = "(?i)^synkopa$"; }
         ];
         default-column-width = {

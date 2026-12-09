@@ -22,6 +22,8 @@
     antigravity-nix.inputs.nixpkgs.follows = "nixpkgs";
     synkopa.url = "path:./flakes/synkopa";
     synkopa.inputs.nixpkgs.follows = "nixpkgs";
+    larp.url = "path:./flakes/larp";
+    larp.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -46,9 +48,13 @@
                 inputs.codex-cli.overlays.default
                 inputs.antigravity-nix.overlays.default
                 inputs.synkopa.overlays.default
-                # Work around poetry 2.4.1 test failures on python 3.14 in
-                # nixos-unstable (test_executor.py assertion mismatches).
+                inputs.larp.overlays.default
                 (final: prev: {
+                  # codex-cli-nix still asks for `libz`, which nixpkgs removed
+                  # (unmaintained zlib fork). Feed it the real zlib.
+                  codex = prev.codex.override { libz = final.zlib; };
+                  # Work around poetry 2.4.1 test failures on python 3.14 in
+                  # nixos-unstable (test_executor.py assertion mismatches).
                   poetry = prev.poetry.overridePythonAttrs (old: {
                     disabledTests = (old.disabledTests or [ ]) ++ [
                       "test_execute_executes_a_batch_of_operations"

@@ -60,6 +60,7 @@ in
     crosspipe # PipeWire patchbay for routing audio/MIDI
     audacity # audio editing and sampling
     synkopa # FL-style DAW (flakes/synkopa)
+    larp # Xbox Series compat layer via Proton (flakes/larp): larp-setup, then larp <game.exe>
     # music production - plugins (Synkopa on Linux: VST3 instruments, VST3/LV2 effects)
     vital # wavetable synth, Serum-style
     surge-xt # hybrid synth + Surge XT Effects, large factory library
@@ -124,7 +125,6 @@ in
     fastfetch
     gotop
     pulsemixer # pipewire/pulseaudio tui mixer
-    scream # receive audio from Windows VM
 
     # python
     poetry

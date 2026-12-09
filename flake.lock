@@ -276,6 +276,22 @@
         "type": "github"
       }
     },
+    "larp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./flakes/larp",
+        "type": "path"
+      },
+      "original": {
+        "path": "./flakes/larp",
+        "type": "path"
+      },
+      "parent": []
+    },
     "musnix": {
       "inputs": {
         "nixpkgs": "nixpkgs_3"
@@ -505,6 +521,7 @@
         "claude-code": "claude-code",
         "codex-cli": "codex-cli",
         "home-manager": "home-manager",
+        "larp": "larp",
         "musnix": "musnix",
         "niri-flake": "niri-flake",
         "nix-index-database": "nix-index-database",

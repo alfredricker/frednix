@@ -31,9 +31,6 @@
     consoleLogLevel = 3;
     # rd shiz
     initrd = {
-      # iGPU is available in both boot modes. vfio modules + the RTX→vfio binding
-      # live in the `looking-glass` specialisation (see system/looking-glass.nix),
-      # so by default nvidia claims the RTX and drives the display.
       kernelModules = [ "amdgpu" ];
     };
     kernelModules = [ "kvm-amd" ];
@@ -42,9 +39,6 @@
       "udev.log_level=3"
       "systemd.show_status=auto"
       "boot.shell_on_fail"
-      # Keep IOMMU on so the looking-glass specialisation can pass the RTX through.
-      "amd_iommu=on"
-      "iommu=pt"
     ];
   };
 
