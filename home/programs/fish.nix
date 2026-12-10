@@ -113,22 +113,29 @@
         '';
       };
 
-      # Run a Windows exe under GE-Proton via umu, one prefix per game in ~/Games.
-      # `ge-run mygame ~/Downloads/setup.exe`, `ge-run mygame winetricks vcrun2022`.
-      # A first arg containing "/" is used as the prefix path as-is.
+      # Run a Windows exe under GE-Proton via umu, one Proton prefix per game in
+      # ~/.local/share/wineprefixes (alongside the fl-studio/splice/yabridge ones).
+      # `ge-run ea ~/Downloads/setup.exe`, `ge-run ea winetricks vcrun2022`.
+      # A first arg containing "/" is used as the prefix path as-is. An existing
+      # non-empty dir that isn't a Proton prefix (e.g. fl-studio) is refused.
       # Override with GE_PROTON=GE-Proton10-24, GAMEID=<umu id>, PROTON_LOG=1, etc.
       ge-run = {
         description = "Run a Windows program with GE-Proton via umu-run";
         body = ''
+          set -l root ~/.local/share/wineprefixes
           if test (count $argv) -lt 2
             echo "usage: ge-run <prefix-name|path> <program.exe|winetricks> [args...]" >&2
-            set -l existing ~/Games/*/drive_c
-            set -q existing[1]; and echo "prefixes in ~/Games:" (path dirname $existing | path basename) >&2
+            set -l existing $root/*/tracked_files
+            set -q existing[1]; and echo "Proton prefixes in $root:" (path dirname $existing | path basename) >&2
             return 1
           end
 
           set -l prefix $argv[1]
-          string match -q '*/*' -- $prefix; or set prefix ~/Games/$prefix
+          string match -q '*/*' -- $prefix; or set prefix $root/$prefix
+          if test -d $prefix; and not test -e $prefix/tracked_files; and count $prefix/* >/dev/null
+            echo "ge-run: $prefix exists but is not a Proton prefix, refusing to use it" >&2
+            return 1
+          end
 
           set -l tool (set -q GE_PROTON; and echo $GE_PROTON; or echo GE-Proton11-17)
           set -l protonpath ~/.local/share/Steam/compatibilitytools.d/$tool
