@@ -113,6 +113,35 @@
         '';
       };
 
+      # Run a Windows exe under GE-Proton via umu, one prefix per game in ~/Games.
+      # `ge-run mygame ~/Downloads/setup.exe`, `ge-run mygame winetricks vcrun2022`.
+      # A first arg containing "/" is used as the prefix path as-is.
+      # Override with GE_PROTON=GE-Proton10-24, GAMEID=<umu id>, PROTON_LOG=1, etc.
+      ge-run = {
+        description = "Run a Windows program with GE-Proton via umu-run";
+        body = ''
+          if test (count $argv) -lt 2
+            echo "usage: ge-run <prefix-name|path> <program.exe|winetricks> [args...]" >&2
+            set -l existing ~/Games/*/drive_c
+            set -q existing[1]; and echo "prefixes in ~/Games:" (path dirname $existing | path basename) >&2
+            return 1
+          end
+
+          set -l prefix $argv[1]
+          string match -q '*/*' -- $prefix; or set prefix ~/Games/$prefix
+
+          set -l tool (set -q GE_PROTON; and echo $GE_PROTON; or echo GE-Proton11-17)
+          set -l protonpath ~/.local/share/Steam/compatibilitytools.d/$tool
+          if not test -f $protonpath/toolmanifest.vdf
+            echo "ge-run: $protonpath is not a Proton install" >&2
+            return 1
+          end
+
+          set -q GAMEID; or set -l GAMEID umu-default
+          env WINEPREFIX=$prefix GAMEID=$GAMEID PROTONPATH=$protonpath umu-run $argv[2..]
+        '';
+      };
+
       # Coordinate mullvad with tailscaled (they fight over ip rules on Linux).
       # `mullvad connect`    → stop tailscaled, start mullvad-daemon, connect
       # `mullvad disconnect` → disconnect, stop mullvad-daemon, restart tailscaled

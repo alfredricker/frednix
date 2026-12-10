@@ -81,6 +81,9 @@ in
     # agent cli that can connect to openrouter
     opencode
 
+    # gaming
+    umu-launcher
+
     # media sync for servers
     rsync
     cloudflared # cloudflare daemon for managing domains
