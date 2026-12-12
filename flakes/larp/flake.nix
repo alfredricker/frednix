@@ -1,5 +1,5 @@
 {
-  description = "LarpCity (larp) Xbox Series compatibility layer, packaged from the upstream Linux/Proton release";
+  description = "larp on Linux: VODKA engine with LarpCity's Linux/Proton launcher";
 
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
