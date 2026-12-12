@@ -50,9 +50,6 @@
                 inputs.synkopa.overlays.default
                 inputs.larp.overlays.default
                 (final: prev: {
-                  # codex-cli-nix still asks for `libz`, which nixpkgs removed
-                  # (unmaintained zlib fork). Feed it the real zlib.
-                  codex = prev.codex.override { libz = final.zlib; };
                   # Work around poetry 2.4.1 test failures on python 3.14 in
                   # nixos-unstable (test_executor.py assertion mismatches).
                   poetry = prev.poetry.overridePythonAttrs (old: {
