@@ -20,7 +20,7 @@
     sandhouse.inputs.nixpkgs.follows = "nixpkgs";
     antigravity-nix.url = "github:jacopone/antigravity-nix";
     antigravity-nix.inputs.nixpkgs.follows = "nixpkgs";
-    synkopa.url = "path:./flakes/synkopa";
+    synkopa.url = "github:alfredricker/synkopa-flake";
     synkopa.inputs.nixpkgs.follows = "nixpkgs";
     larp.url = "path:./flakes/larp";
     larp.inputs.nixpkgs.follows = "nixpkgs";

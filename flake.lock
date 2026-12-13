@@ -589,29 +589,20 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "synkopa-release": "synkopa-release"
+        ]
       },
       "locked": {
-        "path": "./flakes/synkopa",
-        "type": "path"
+        "lastModified": 1797126713,
+        "narHash": "sha256-YejD87y+NrVZl4m8xPi64AugvCUeEgtkJc3w+X3lgZU=",
+        "owner": "alfredricker",
+        "repo": "synkopa-flake",
+        "rev": "eea4d10a9721f3e1ff5f4c214e35bf20b4518c81",
+        "type": "github"
       },
       "original": {
-        "path": "./flakes/synkopa",
-        "type": "path"
-      },
-      "parent": []
-    },
-    "synkopa-release": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-fqtNapnhR0esj4T0fnNOE36B8zIMKNiDMaxd75cxC8w=",
-        "type": "file",
-        "url": "https://api.github.com/repos/miskibin/synkopa/releases/latest"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://api.github.com/repos/miskibin/synkopa/releases/latest"
+        "owner": "alfredricker",
+        "repo": "synkopa-flake",
+        "type": "github"
       }
     },
     "systems": {
