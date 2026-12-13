@@ -18,7 +18,20 @@
     },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "synkopa-release": "synkopa-release"
+      }
+    },
+    "synkopa-release": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-fqtNapnhR0esj4T0fnNOE36B8zIMKNiDMaxd75cxC8w=",
+        "type": "file",
+        "url": "https://api.github.com/repos/miskibin/synkopa/releases/latest"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://api.github.com/repos/miskibin/synkopa/releases/latest"
       }
     }
   },

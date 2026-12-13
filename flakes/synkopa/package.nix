@@ -2,8 +2,11 @@
 # Building from source would need ONNX Runtime, the sample library and the
 # pnpm/Tauri toolchain fetched at build time, so the prebuilt bundle is used.
 #
-# To bump: change `version`, set `hash = ""`, rebuild, paste the hash it prints.
+# Version and source come from `release` (GitHub's latest-release JSON, a flake input),
+# so `nix flake update` picks up new releases. If one adds a library the bundle needs,
+# the build fails in autoPatchelf naming it: add it to buildInputs below.
 {
+  release,
   lib,
   stdenv,
   fetchurl,
@@ -25,15 +28,22 @@
   libx11,
   libxi,
   libappindicator-gtk3,
+  vulkan-loader,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+let
+  version = lib.removePrefix "v" release.tag_name;
+  deb = lib.findFirst (a: a.name == "Synkopa_${version}_amd64.deb")
+    (throw "synkopa: release ${release.tag_name} has no Synkopa_${version}_amd64.deb")
+    release.assets;
+in
+stdenv.mkDerivation {
   pname = "synkopa";
-  version = "0.9.46";
+  inherit version;
 
   src = fetchurl {
-    url = "https://github.com/miskibin/synkopa/releases/download/v${finalAttrs.version}/Synkopa_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-L02LAxZqPBwFQZWKwdHgTb92+44YspKJoZTqpvIh0ZI=";
+    url = deb.browser_download_url;
+    sha256 = lib.removePrefix "sha256:" deb.digest;
   };
 
   nativeBuildInputs = [
@@ -55,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     libsoup_3
     stdenv.cc.cc.lib
     webkitgtk_4_1
+    vulkan-loader # sketchpad/ace-synth-gpu (0.9.5x+)
   ];
 
   # Loaded with dlopen at runtime, so autoPatchelf can't see them:
@@ -123,4 +134,4 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = [ "x86_64-linux" ];
     mainProgram = "synkopa-app";
   };
-})
+}
