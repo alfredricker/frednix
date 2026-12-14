@@ -24,6 +24,8 @@
     synkopa.inputs.nixpkgs.follows = "nixpkgs";
     larp.url = "path:./flakes/larp";
     larp.inputs.nixpkgs.follows = "nixpkgs";
+    lean4-nix.url = "github:lenianiva/lean4-nix";
+    lean4-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

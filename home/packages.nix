@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 let
   theme-switch = pkgs.writeShellScriptBin "theme-switch" ''
@@ -35,6 +35,8 @@ let
 in
 {
   home.packages = with pkgs; [
+    # Lean 4 theorem prover: binary toolchain with lean + lake (github:lenianiva/lean4-nix)
+    inputs.lean4-nix.packages.${pkgs.stdenv.hostPlatform.system}.lean-bin.lean-all
     # APPS
     obs-studio
     discord
