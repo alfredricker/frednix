@@ -26,6 +26,10 @@
     larp.inputs.nixpkgs.follows = "nixpkgs";
     lean4-nix.url = "github:lenianiva/lean4-nix";
     lean4-nix.inputs.nixpkgs.follows = "nixpkgs";
+    agenix.url = "github:ryantm/agenix";
+    agenix.inputs.nixpkgs.follows = "nixpkgs";
+    agenix.inputs.home-manager.follows = "home-manager";
+    agenix.inputs.darwin.follows = "";
   };
 
   outputs =
@@ -67,6 +71,10 @@
             nix-index-database.nixosModules.nix-index
             inputs.sandhouse.nixosModules.default
             { programs.sandhouse.enable = true; }
+
+            # SECRETS
+            inputs.agenix.nixosModules.default
+            { environment.systemPackages = [ inputs.agenix.packages.x86_64-linux.default ]; }
 
             # HOME MANAGER
             home-manager.nixosModules.home-manager
