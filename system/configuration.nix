@@ -187,7 +187,6 @@
   environment.systemPackages = with pkgs; [
     wget
     tcpdump
-    kitty
     waybar
     mako
     libnotify
