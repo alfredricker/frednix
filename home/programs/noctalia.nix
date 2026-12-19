@@ -23,11 +23,13 @@
 
     # Edit themes in the working copy; commit and push to share them with
     # brittmej (her machine pulls hourly). Captures are saved there too.
-    themes = {
+    # (The brittfred flake sets this source's url.) More sources: add them
+    # here, e.g. sources.other.url = "https://..."; or .path = inputs.x;
+    sources.brittfred = {
       path = "${config.home.homeDirectory}/Projects/nix/brittfred-themes";
       autoUpdate = false;
-      captureToRepo = true;
     };
+    captureTo = "brittfred";
 
     # Desktop widgets go here (Samsung LS27D39x).
     monitor = {

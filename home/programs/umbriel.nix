@@ -98,6 +98,13 @@ in
         default_scrolling_extent = 0.667;
       }
       {
+        # LUCIOLE: half width. Opacity 1 here because Luciole fades only its
+        # own background (luciole.nix), keeping text and icons solid.
+        match.app_id = "^dev\\.noctalia\\.luciole$";
+        default_scrolling_extent = 0.5;
+        opacity = 1.0;
+      }
+      {
         match.app_id = [
           "^Slack$"
         ];

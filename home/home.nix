@@ -5,6 +5,7 @@
     ./packages.nix
     ./programs/umbriel.nix
     ./programs/noctalia.nix
+    ./programs/luciole.nix
     ./programs/niri.nix # fallback session
     ./programs/ghostty.nix
     ./programs/bottom.nix
