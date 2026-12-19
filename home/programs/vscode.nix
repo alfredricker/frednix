@@ -1,11 +1,54 @@
-{ pkgs, lib, ... }:
+{ config, pkgs, ... }:
 
 let
-  shadesOfPurple = pkgs.vscode-utils.extensionFromVscodeMarketplace {
-    name = "shades-of-purple";
-    publisher = "ahmadawais";
-    version = "7.3.6";
-    sha256 = "11bxs2hgf2mmlvi1zkz77yxwl0imjfax9fgqc1w0imdhcz074rnv";
+  # Editor colors follow the penumbra theme. Noctalia renders the community
+  # "vscode" template into themeFile on every theme change (user template
+  # below), and the tiny extension here serves that file as the "Penumbra"
+  # color theme. `_watch` makes VS Code reload it as soon as it changes.
+  # The UI font (explorer, tabs) is the theme's font, through GTK.
+  themeFile = "${config.xdg.stateHome}/penumbra/vscode/color-theme.json";
+
+  communityTemplates = pkgs.fetchFromGitHub {
+    owner = "noctalia-dev";
+    repo = "community-templates";
+    rev = "a86865816f37812fd2838dea73a7b859d2b34832";
+    hash = "sha256-Wc5LnxAbM6Mk4tmAsotbnnuJ9JsXchkyF72T8AVvNaY=";
+  };
+
+  # The upstream template always says "type": "dark"; follow the theme's mode.
+  vscodeTemplate = pkgs.runCommand "noctalia-vscode-template.json" { } ''
+    substitute ${communityTemplates}/vscode/vscode.json $out \
+      --replace-fail '"type": "dark"' '"type": "{{ mode }}"'
+  '';
+
+  penumbraTheme = pkgs.vscode-utils.buildVscodeExtension {
+    pname = "penumbra-theme";
+    version = "1.0.0";
+    vscodeExtPublisher = "penumbra";
+    vscodeExtName = "penumbra-theme";
+    vscodeExtUniqueId = "penumbra.penumbra-theme";
+    dontUnpack = true;
+    installPhase = ''
+      dir="$out/$installPrefix"
+      mkdir -p "$dir/themes"
+      ln -s ${themeFile} "$dir/themes/penumbra.json"
+      cat > "$dir/package.json" <<'JSON'
+      {
+        "name": "penumbra-theme",
+        "displayName": "Penumbra",
+        "publisher": "penumbra",
+        "version": "1.0.0",
+        "engines": { "vscode": "^1.70.0" },
+        "categories": ["Themes"],
+        "contributes": {
+          "themes": [
+            { "label": "Penumbra Dark", "uiTheme": "vs-dark", "path": "./themes/penumbra.json", "_watch": true },
+            { "label": "Penumbra Light", "uiTheme": "vs", "path": "./themes/penumbra.json", "_watch": true }
+          ]
+        }
+      }
+      JSON
+    '';
   };
 
   playwrightMcpRelay = pkgs.vscode-utils.extensionFromVscodeMarketplace {
@@ -47,7 +90,7 @@ in
       jnoortheen.nix-ide
 
       # Theme
-      shadesOfPurple
+      penumbraTheme
 
       # rainbow csv
       mechatroner.rainbow-csv
@@ -55,7 +98,12 @@ in
 
     profiles.default.userSettings = {
       "chat.disableAIFeatures" = true; # disable built-in Copilot/chat
-      "workbench.colorTheme" = "Shades of Purple (Super Dark)";
+      # Pick Penumbra Dark or Light from the desktop's dark/light setting,
+      # which the penumbra theme's mode sets.
+      "window.autoDetectColorScheme" = true;
+      "workbench.preferredDarkColorTheme" = "Penumbra Dark";
+      "workbench.preferredLightColorTheme" = "Penumbra Light";
+      "workbench.colorTheme" = "Penumbra Dark";
       "editor.fontFamily" = "'mononoki', monospace";
       "editor.fontSize" = 14;
       "editor.formatOnSave" = false;
@@ -72,4 +120,14 @@ in
       "rust-analyzer.numThreads" = 8;
     };
   };
+
+  programs.noctalia.settings.theme.templates.user.vscode = {
+    input_path = "${vscodeTemplate}";
+    output_path = themeFile;
+  };
+
+  # Noctalia writes the theme file atomically, so its folder must exist.
+  home.activation.penumbraVscodeDir = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p ${builtins.dirOf themeFile}
+  '';
 }

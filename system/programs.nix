@@ -52,4 +52,22 @@
     extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
     config.common.default = "gnome";
   };
+
+  # Chromium's toolbar color follows the penumbra theme: Noctalia renders the
+  # BrowserThemeColor policy into this file (home/programs/noctalia.nix), so
+  # it must exist and be writable by fred. `f` never overwrites the color
+  # Noctalia wrote. Chromium shows "managed by your organization" for it.
+  systemd.tmpfiles.settings."10-penumbra-chromium" = {
+    "/etc/chromium/policies/managed".d = {
+      mode = "0755";
+      user = "root";
+      group = "root";
+    };
+    "/etc/chromium/policies/managed/penumbra-color.json".f = {
+      mode = "0644";
+      user = "fred";
+      group = "users";
+      argument = "{}";
+    };
+  };
 }
