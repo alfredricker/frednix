@@ -5,7 +5,7 @@
 
   xdg.configFile."waypaper/config.ini".text = ''
     [Settings]
-    folder = ${config.home.homeDirectory}/Projects/dotfiles-refs/walls
+    folder = ${config.home.homeDirectory}/Projects/nix/dotfiles-refs/walls
     backend = awww
     fill = fill
     sort = name
