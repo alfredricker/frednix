@@ -3,12 +3,14 @@
 # Noctalia shell (bar, launcher, notifications, lock screen, wallpaper and
 # desktop widgets) and penumbra, which switches themes at runtime.
 #
-# The shared base settings come from penumbra (nix/base.nix). Palette, bar,
-# dock, desktop widgets, wallpaper and the Umbriel window look come from the
-# current theme in ~/Projects/nix/brittfred-themes:
+# The shared base settings come from the brittfred flake (nix/home.nix in
+# brittfred-themes). Palette, bar, dock, desktop widgets, wallpaper, font and
+# the Umbriel window look come from the current theme in
+# ~/Projects/nix/brittfred-themes:
 #   penumbra list                 themes
 #   penumbra apply cupertino      switch
 #   penumbra set frame mac        change one piece
+#   penumbra list fonts           fonts (penumbra set font geist)
 #   penumbra current              what is applied
 # Settings-GUI changes (Mod+Comma) go to ~/.local/state/noctalia/settings.toml
 # and win over everything until the next theme change; keep them with

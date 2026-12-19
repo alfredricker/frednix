@@ -1,8 +1,8 @@
 { ... }:
 
 # Umbriel compositor: fred's binds, layout and app rules. The shared base
-# (Noctalia binds, media keys, workspaces, dialog rules) comes from penumbra's
-# nix/base.nix, and the window look (borders, title bars, blur, animations)
+# (Noctalia binds, media keys, workspaces, dialog rules) comes from the
+# brittfred flake (brittfred-themes/nix/home.nix), and the window look (borders, title bars, blur, animations)
 # from the current theme's frame, so neither is set here.
 # Written to ~/.config/umbriel/config.toml; changes apply live on save.
 # Reference: https://docs.noctalia.dev/umbriel/
@@ -32,7 +32,7 @@ in
         0.667
       ];
       scrolling = {
-        default_extent_fraction = 0.5;
+        default_extent_fraction = 0.9;
         center_focused = "on_overflow";
       };
     };
@@ -88,47 +88,21 @@ in
 
     # Added after the base and frame rules; later rules override earlier ones.
     window_rule = [
-      { blur = true; }
+      # Every window: slightly see-through, frosted behind.
       {
-        match.app_id = "^chromium-browser$";
-        default_scrolling_extent = 1.0;
-        opacity = 0.93;
+        blur = true;
+        opacity = 0.94;
       }
       {
         match.app_id = "^discord";
-        default_scrolling_extent = 0.6;
-        opacity = 0.95;
-      }
-      {
-        # FEISHIN
-        match.app_id = "[Ff]eishin";
-        default_scrolling_extent = 0.9;
-        opacity = 0.95;
-      }
-      {
-        # NEOVIM (terminal title match)
-        match.title = "^nvim";
-        default_scrolling_extent = 0.85;
-        opacity = 0.95;
-      }
-      {
-        match.app_id = [
-          "^code$"
-          "^nicotine$"
-        ];
-        default_scrolling_extent = 0.9;
-        opacity = 0.95;
-      }
-      {
-        match.app_id = "^[Ss]ynkopa$";
-        default_scrolling_extent = 0.95;
+        default_scrolling_extent = 0.667;
       }
       {
         match.app_id = [
           "^Slack$"
-          "^org\\.gnome\\.Nautilus$"
         ];
         opacity = 0.95;
+        default_scrolling_extent = 0.667
       }
       {
         # FL STUDIO: every FL window (dialogs, plugin windows, bridged

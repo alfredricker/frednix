@@ -10,7 +10,6 @@
     ./programs/bottom.nix
     ./programs/fish.nix
     ./programs/starship.nix
-    ./programs/nvim.nix
     ./programs/vscode.nix
     ./programs/fl-studio.nix
     ./programs/yabridge.nix

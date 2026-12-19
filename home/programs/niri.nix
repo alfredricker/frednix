@@ -72,14 +72,6 @@ in
         opacity = 0.95;
       }
       {
-        # NEOVIM (terminal title match)
-        matches = [ { title = "^nvim"; } ];
-        default-column-width = {
-          proportion = 0.85;
-        };
-        opacity = 0.95;
-      }
-      {
         matches = [
           { app-id = "^code$"; }
           { app-id = "^nicotine$"; }

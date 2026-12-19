@@ -3,8 +3,9 @@
 {
   # --- PROGRAMS ---
   programs = {
-    # Umbriel + Noctalia desktop, Noctalia greeter, Luciole (penumbra flake).
-    # Config in home/programs/{umbriel,noctalia}.nix; themes in
+    # Umbriel + Noctalia desktop and Noctalia greeter (penumbra flake); fonts,
+    # icons and Luciole from the brittfred flake. Config in
+    # home/programs/{umbriel,noctalia}.nix; themes in
     # ~/Projects/nix/brittfred-themes.
     penumbra = {
       enable = true;

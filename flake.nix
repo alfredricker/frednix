@@ -15,6 +15,9 @@
     # prebuilt binaries from noctalia.cachix.org match.
     penumbra.url = "github:alfredricker/penumbra";
     penumbra.inputs.nixpkgs.follows = "nixpkgs";
+    # Our shared look: themes, wallpapers (read at runtime) and the Nix side
+    # both machines share (keybinds, fonts, icon themes).
+    brittfred.url = "github:alfredricker/brittfred-themes";
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
     musnix.url = "github:musnix/musnix";
@@ -75,6 +78,7 @@
             }
             ./system/configuration.nix
             inputs.penumbra.nixosModules.default
+            inputs.brittfred.nixosModules.default
             nix-index-database.nixosModules.nix-index
             inputs.sandhouse.nixosModules.default
             { programs.sandhouse.enable = true; }
@@ -93,6 +97,7 @@
                 stylix.homeModules.stylix
                 niri-flake.homeModules.niri
                 inputs.penumbra.homeModules.default
+                inputs.brittfred.homeModules.default
                 inputs.nixvim.homeModules.nixvim
               ];
               home-manager.users.fred = ./home/home.nix;
