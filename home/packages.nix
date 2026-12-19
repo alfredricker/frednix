@@ -1,27 +1,6 @@
 { config, pkgs, inputs, ... }:
 
 let
-  theme-switch = pkgs.writeShellScriptBin "theme-switch" ''
-        themes="noctalia
-    tokyo-night
-    catppuccin-mocha
-    gruvbox-dark
-    nord"
-
-        choice=$(echo "$themes" | ${pkgs.fzf}/bin/fzf \
-          --reverse \
-          --prompt="  Theme: " \
-          --height=50% \
-          --border=rounded \
-          --header="Select a color theme" || true)
-
-        [ -z "$choice" ] && exit 0
-
-        printf '"%s"\n' "$choice" | sudo tee /etc/nixos/home/current-theme.nix > /dev/null
-        echo "Switching to $choice, rebuilding..."
-        sudo nixos-rebuild switch --flake /etc/nixos#nixos
-  '';
-
   screenshot = pkgs.writeShellScriptBin "screenshot" ''
     dir="$HOME/Media/Pictures/screenshots"
     mkdir -p "$dir"
@@ -157,7 +136,6 @@ in
 
     # misc
     fzf
-    theme-switch
     screenshot
     arp-scan
     grim
