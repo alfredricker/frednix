@@ -13,7 +13,6 @@
       window-padding-x = 15;
       window-padding-y = 8;
       window-decoration = "none";
-      background-opacity = 0.88;
       window-inherit-working-directory = true;
       gtk-single-instance = true;
       quit-after-last-window-closed = false;
