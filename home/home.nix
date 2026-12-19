@@ -47,8 +47,12 @@ in
     executable = true;
   };
 
+  # Colors for the desktop and apps now come from the penumbra theme through
+  # Noctalia's templates (GTK, Qt, Ghostty, Umbriel, Luciole). Stylix only
+  # still sets fonts and Neovim's colors (from themes.nix / theme-switch).
   stylix = {
     enable = true;
+    autoEnable = false;
     image = theme.wallpaper;
     # Overlays set nixpkgs.overlays, which home-manager forbids with useGlobalPkgs.
     overlays.enable = false;
@@ -74,10 +78,9 @@ in
       };
     };
     targets = {
-      helix.enable = false; # manual theme in packages.nix
-      vscode.enable = false; # manual theme in programs/vscode.nix
-      ghostty.enable = true;
-      gtk.enable = true;
+      font-packages.enable = true;
+      fontconfig.enable = true;
+      nixvim.enable = true;
     };
   };
 }

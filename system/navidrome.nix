@@ -1,5 +1,3 @@
-# Navidrome music server (replaces Jellyfin for music).
-#
 # Web UI: http://localhost:4533 — the first visit asks you to create an admin account.
 # Clients: Feishin on desktop, any Subsonic app on iOS (Amperfy, play:Sub, ...).
 # Metadata comes straight from the file tags, so fix tags with puddletag/Picard/beets.

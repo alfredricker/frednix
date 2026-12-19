@@ -19,7 +19,12 @@
       quit-after-last-window-closed = false;
       resize-overlay = "never";
 
+      # Colors: written by Noctalia's ghostty template from the penumbra
+      # theme, reloaded live on theme changes.
+      theme = "noctalia";
+
       # Font
+      font-family = "JetBrainsMono Nerd Font Mono"; # was set by stylix
       font-size = 11;
 
       # Cursor

@@ -38,7 +38,6 @@ in
     # Lean 4 theorem prover: binary toolchain with lean + lake (github:lenianiva/lean4-nix)
     inputs.lean4-nix.packages.${pkgs.stdenv.hostPlatform.system}.lean-bin.lean-all
     # APPS
-    obs-studio
     discord
     monero-gui # cryptocurrency
     obsidian # markdown notes

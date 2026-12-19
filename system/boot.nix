@@ -42,20 +42,7 @@
     ];
   };
 
-  # --- Greetd Boot ---
-  services.greetd = {
-    enable = true;
-    settings = {
-      initial_session = {
-        command = "start-umbriel";
-        user = "fred";
-      };
-      # After logging out: tuigreet, defaulting to Umbriel. F3 picks another
-      # session (niri is still installed as a fallback).
-      default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd start-umbriel";
-        user = "greeter";
-      };
-    };
-  };
+  # --- Login ---
+  # greetd runs the Noctalia greeter (programs.penumbra in programs.nix). No
+  # autologin: typing the password there also unlocks the login keyring.
 }

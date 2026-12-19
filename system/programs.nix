@@ -3,8 +3,14 @@
 {
   # --- PROGRAMS ---
   programs = {
-    umbriel.enable = true; # compositor (config in home/programs/umbriel.nix)
-    niri.enable = true; # kept as a fallback session in tuigreet
+    # Umbriel + Noctalia desktop, Noctalia greeter, Luciole (penumbra flake).
+    # Config in home/programs/{umbriel,noctalia}.nix; themes in
+    # ~/Projects/nix/brittfred-themes.
+    penumbra = {
+      enable = true;
+      users = [ "fred" ];
+    };
+    niri.enable = true; # fallback session, pick it on the login screen
     fish.enable = true; # needed to add fish to /etc/shells
     # browsers
     firefox.enable = true;
