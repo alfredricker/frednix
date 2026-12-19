@@ -4,7 +4,7 @@
 # presets. There is no Linux build. It runs from the Nix store: Splice publishes a
 # portable Windows zip next to its MSIX installer (which Wine can't install).
 #
-# Launch "Splice" from rofi or run `splice`. `splice-wine winecfg` etc. for the prefix.
+# Launch "Splice" from the launcher (Mod+Space) or run `splice`. `splice-wine winecfg` etc. for the prefix.
 # To update: bump `version` in spliceApp, set hash = "", rebuild, paste the new hash.
 # (Current version: https://desktop.splice.com/conveyor/stable/metadata.properties)
 #

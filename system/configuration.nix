@@ -29,6 +29,11 @@
   ];
   # allow sudo users to use nix channels
   nix.settings.allowed-users = [ "@wheel" ];
+  # Prebuilt Umbriel / Noctalia binaries
+  nix.settings.extra-substituters = [ "https://noctalia.cachix.org" ];
+  nix.settings.extra-trusted-public-keys = [
+    "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+  ];
   # Limit CPU usage during builds to keep system responsive
   nix.settings.max-jobs = 4;
   nix.settings.cores = 4;
@@ -187,8 +192,6 @@
   environment.systemPackages = with pkgs; [
     wget
     tcpdump
-    waybar
-    mako
     libnotify
     btop
     git

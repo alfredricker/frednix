@@ -4,7 +4,7 @@
 #
 # First-time setup (once):
 #   fl-studio-setup ~/Downloads/flstudio_win64_*.exe
-# Then launch from rofi ("FL Studio") or run `fl-studio`.
+# Then launch from the launcher (Mod+Space) ("FL Studio") or run `fl-studio`.
 #
 # Other Windows installers (plugins, etc.) go into the same prefix:
 #   fl-wine wine ~/Downloads/SomePluginSetup.exe

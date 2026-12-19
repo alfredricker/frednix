@@ -3,7 +3,8 @@
 {
   # --- PROGRAMS ---
   programs = {
-    niri.enable = true;
+    umbriel.enable = true; # compositor (config in home/programs/umbriel.nix)
+    niri.enable = true; # kept as a fallback session in tuigreet
     fish.enable = true; # needed to add fish to /etc/shells
     # browsers
     firefox.enable = true;

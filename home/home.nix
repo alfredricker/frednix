@@ -8,14 +8,13 @@ in
 {
   imports = [
     ./packages.nix
-    ./programs/niri.nix
-    ./programs/waybar.nix
+    ./programs/umbriel.nix
+    ./programs/noctalia.nix
+    ./programs/niri.nix # fallback session
     ./programs/ghostty.nix
     ./programs/bottom.nix
     ./programs/fish.nix
     ./programs/starship.nix
-    ./programs/waypaper.nix
-    ./programs/rofi.nix
     ./programs/nvim.nix
     ./programs/vscode.nix
     ./programs/fl-studio.nix
@@ -75,8 +74,6 @@ in
       };
     };
     targets = {
-      waybar.enable = false; # manual CSS
-      rofi.enable = false; # manual rasi theme
       helix.enable = false; # manual theme in packages.nix
       vscode.enable = false; # manual theme in programs/vscode.nix
       ghostty.enable = true;

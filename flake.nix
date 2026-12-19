@@ -9,6 +9,10 @@
     stylix.inputs.nixpkgs.follows = "nixpkgs";
     niri-flake.url = "github:sodiboo/niri-flake";
     niri-flake.inputs.nixpkgs.follows = "nixpkgs";
+    # Umbriel compositor + Noctalia shell. Track the `cachix` branches and
+    # skip `follows` so the prebuilt binaries from noctalia.cachix.org match.
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
     musnix.url = "github:musnix/musnix";
@@ -68,6 +72,7 @@
               ];
             }
             ./system/configuration.nix
+            inputs.umbriel.nixosModules.default
             nix-index-database.nixosModules.nix-index
             inputs.sandhouse.nixosModules.default
             { programs.sandhouse.enable = true; }
@@ -85,6 +90,8 @@
               home-manager.sharedModules = [
                 stylix.homeModules.stylix
                 niri-flake.homeModules.niri
+                inputs.umbriel.homeModules.default
+                inputs.noctalia.homeModules.default
                 inputs.nixvim.homeModules.nixvim
               ];
               home-manager.users.fred = ./home/home.nix;

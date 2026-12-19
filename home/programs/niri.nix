@@ -150,8 +150,7 @@ in
     ];
 
     spawn-at-startup = [
-      { command = [ "awww-daemon" ]; }
-      { command = [ "waybar" ]; }
+      { command = [ "noctalia" ]; }
     ];
 
     binds = with config.lib.niri.actions; {
@@ -167,11 +166,11 @@ in
       "Mod+D".action = spawn "discordcanary";
 
       "Mod+W".action = close-window;
-      "Mod+Shift+X".action = spawn "makoctl" "dismiss" "--all";
+      "Mod+Shift+X".action = spawn "noctalia" "msg" "notification-clear-active";
       "Mod+Shift+4".action = spawn "screenshot";
-      "Mod+Shift+W".action = spawn "waypaper";
-      "Mod+Shift+Space".action = spawn "sh" "-c" "pkill waybar || waybar";
-      "Mod+Space".action = spawn "rofi" "-show" "drun";
+      "Mod+Shift+W".action = spawn "noctalia" "msg" "panel-toggle" "wallpaper";
+      "Mod+Shift+Space".action = spawn "noctalia" "msg" "bar-toggle";
+      "Mod+Space".action = spawn "noctalia" "msg" "panel-toggle" "launcher";
       "Mod+equal".action = set-column-width "+10%";
       "Mod+minus".action = set-column-width "-10%";
       "Mod+Shift+E".action = quit;

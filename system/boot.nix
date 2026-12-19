@@ -47,11 +47,13 @@
     enable = true;
     settings = {
       initial_session = {
-        command = "niri-session";
+        command = "start-umbriel";
         user = "fred";
       };
+      # After logging out: tuigreet, defaulting to Umbriel. F3 picks another
+      # session (niri is still installed as a fallback).
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd start-umbriel";
         user = "greeter";
       };
     };
