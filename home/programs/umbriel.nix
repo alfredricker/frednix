@@ -109,7 +109,7 @@ in
           "^Slack$"
         ];
         opacity = 0.95;
-        default_scrolling_extent = 0.667
+        default_scrolling_extent = 0.667;
       }
       {
         # FL STUDIO: every FL window (dialogs, plugin windows, bridged

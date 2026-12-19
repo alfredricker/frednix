@@ -109,6 +109,21 @@
         "type": "github"
       }
     },
+    "brittfred": {
+      "locked": {
+        "lastModified": 1797672161,
+        "narHash": "sha256-4Ub0uEjs0j4LZRyLhzKXDF+MRRJgnKJT4eGg0demAM0=",
+        "owner": "alfredricker",
+        "repo": "brittfred-themes",
+        "rev": "3c61764070360e75bc3fad0300eb2ec01f1e2506",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alfredricker",
+        "repo": "brittfred-themes",
+        "type": "github"
+      }
+    },
     "claude-code": {
       "inputs": {
         "nixpkgs": "nixpkgs",
@@ -709,11 +724,11 @@
         "umbriel": "umbriel"
       },
       "locked": {
-        "lastModified": 1797660212,
-        "narHash": "sha256-XFRrWWd7S7Jhfzxj2Evb929TcCY4ObamzMh5lacUpX0=",
+        "lastModified": 1797672385,
+        "narHash": "sha256-sLsQgy1/3NbBti/dxrMLwq1/vdDUuYI+EIlufv1JV2c=",
         "owner": "alfredricker",
         "repo": "penumbra",
-        "rev": "91b1b3e3b88d1f6ad40463ae06569ed3719436bc",
+        "rev": "6241c868c6a4e1c117b0c0938350f7f28158a002",
         "type": "github"
       },
       "original": {
@@ -726,6 +741,7 @@
       "inputs": {
         "agenix": "agenix",
         "antigravity-nix": "antigravity-nix",
+        "brittfred": "brittfred",
         "claude-code": "claude-code",
         "codex-cli": "codex-cli",
         "home-manager": "home-manager",
