@@ -48,4 +48,13 @@
       ];
     };
   };
+
+  # Home Manager validates the config on change, which fails until Noctalia
+  # has written themes/noctalia (e.g. in a niri session, or on first boot).
+  # Create an empty placeholder first; Noctalia overwrites it with the colors.
+  xdg.configFile."ghostty/config".onChange = lib.mkForce ''
+    theme="${config.xdg.configHome}/ghostty/themes/noctalia"
+    [ -e "$theme" ] || { mkdir -p "$(dirname "$theme")"; : > "$theme"; }
+    ${lib.getExe config.programs.ghostty.package} +validate-config --config-file=${config.xdg.configHome}/ghostty/config
+  '';
 }
