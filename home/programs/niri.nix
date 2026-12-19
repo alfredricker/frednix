@@ -132,13 +132,6 @@ in
         };
         clip-to-geometry = false;
       }
-      {
-        matches = [
-          { app-id = "^Slack$"; }
-          { app-id = "^org\.gnome\.Nautilus$"; }
-        ];
-        opacity = 0.95;
-      }
     ];
 
     spawn-at-startup = [
@@ -154,7 +147,7 @@ in
       "Mod+M".action = spawn "feishin";
       "Mod+T".action = spawn "ghostty" "-e" "gotop";
       "Mod+C".action = spawn "vscode";
-      "Mod+F".action = spawn "nautilus";
+      "Mod+F".action = spawn "luciole";
       "Mod+D".action = spawn "discordcanary";
 
       "Mod+W".action = close-window;

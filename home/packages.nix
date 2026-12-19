@@ -69,9 +69,6 @@ in
     cloudflared # cloudflare daemon for managing domains
     flirc
 
-    # file manager
-    nautilus
-
     # editors
     zed-editor
     gthumb # image editor

@@ -57,7 +57,7 @@ in
       "Mod+M" = "spawn feishin";
       "Mod+T" = "spawn ghostty -e gotop";
       "Mod+C" = "spawn vscode";
-      "Mod+F" = "spawn nautilus";
+      "Mod+F" = "spawn luciole";
       "Mod+D" = "spawn discordcanary";
       "Mod+Shift+4" = "spawn screenshot";
 
