@@ -91,7 +91,7 @@ in
       # Every window: slightly see-through, frosted behind.
       {
         blur = true;
-        opacity = 0.94;
+        opacity = 0.92;
       }
       {
         match.app_id = "^discord";

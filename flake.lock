@@ -724,11 +724,11 @@
         "umbriel": "umbriel"
       },
       "locked": {
-        "lastModified": 1797673277,
-        "narHash": "sha256-xx3HCp4E9UBf8+JTQMVXQvkV0l6JWwXXOKJdmBOfa2Y=",
+        "lastModified": 1797726954,
+        "narHash": "sha256-1s815SuuNXEQo14PyrLTfFC+k8VGYxrlkrwW+l7550U=",
         "owner": "alfredricker",
         "repo": "penumbra",
-        "rev": "262fe0c2aaa478233cfed67927686896bb2732e2",
+        "rev": "4694506abb47d903ea31938c2973595afec7216b",
         "type": "github"
       },
       "original": {

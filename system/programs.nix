@@ -53,6 +53,12 @@
     config.common.default = "gnome";
   };
 
+  # Calendar files open Google Calendar (a Chromium app window, defined in
+  # home/programs/noctalia.nix). Right-clicking a day in Noctalia's calendar
+  # launches this, which is how events get added. Set here, in
+  # /etc/xdg/mimeapps.list, because ~/.config/mimeapps.list is written by apps.
+  xdg.mime.defaultApplications."text/calendar" = "google-calendar.desktop";
+
   # Chromium's toolbar color follows the penumbra theme: Noctalia renders the
   # BrowserThemeColor policy into this file (home/programs/noctalia.nix), so
   # it must exist and be writable by fred. `f` never overwrites the color

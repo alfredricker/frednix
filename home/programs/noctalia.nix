@@ -68,6 +68,22 @@
     plugins.enabled = [ "noctalia/bitwarden" ];
   };
 
+  # Calendar: events come from Google (account added once in Noctalia
+  # Settings -> Calendar -> Accounts; Noctalia only reads them). Right-clicking
+  # a day in the control center's calendar opens this app (the text/calendar
+  # handler, system/programs.nix) to add or edit events.
+  xdg.desktopEntries.google-calendar = {
+    name = "Google Calendar";
+    genericName = "Calendar";
+    exec = "chromium --app=https://calendar.google.com/calendar/r";
+    icon = "x-office-calendar";
+    categories = [
+      "Office"
+      "Calendar"
+    ];
+    mimeType = [ "text/calendar" ];
+  };
+
   # Bitwarden plugin: the CLI it drives, and wtype for its Autotype button.
   home.packages = with pkgs; [
     bitwarden-cli
