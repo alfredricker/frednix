@@ -43,7 +43,7 @@
   };
 
   programs.noctalia.settings = {
-    weather.unit = "fahrenheit";
+    weather.unit = "imperial"; # metric | imperial
 
     # Chromium's toolbar color: the BrowserThemeColor policy, set to the
     # theme's surface color (the file is made writable in
@@ -59,5 +59,18 @@
 
     # The monitor's brightness is set over DDC (Mod+F2 / Mod+F3).
     brightness.enable_ddcutil = true;
+
+    # Official plugins install themselves from the official source when
+    # enabled. Merged with penumbra's own entry (penumbra/picker).
+    #   noctalia/bitwarden: `/bw` in the launcher searches the vault and
+    #   copies fields, through `bw serve` on 127.0.0.1:8087. Log in once
+    #   from `/bw` -> Log in (personal API key), or `bw login` in a shell.
+    plugins.enabled = [ "noctalia/bitwarden" ];
   };
+
+  # Bitwarden plugin: the CLI it drives, and wtype for its Autotype button.
+  home.packages = with pkgs; [
+    bitwarden-cli
+    wtype
+  ];
 }

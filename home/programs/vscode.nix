@@ -1,12 +1,16 @@
 { config, pkgs, ... }:
 
 let
-  # Editor colors follow the penumbra theme. Noctalia renders the community
-  # "vscode" template into themeFile on every theme change (user template
-  # below), and the tiny extension here serves that file as the "Penumbra"
-  # color theme. `_watch` makes VS Code reload it as soon as it changes.
+  # Editor colors follow the penumbra theme. On every theme change Noctalia
+  # renders two templates (user templates below) and the tiny extension here
+  # serves them as the "Penumbra" color theme:
+  #   base.json         UI colors, from the community "vscode" template
+  #   color-theme.json  syntax colors, from templates/vscode.json in
+  #                     brittfred-themes; it includes base.json
+  # `_watch` makes VS Code reload the theme as soon as it changes.
   # The UI font (explorer, tabs) is the theme's font, through GTK.
-  themeFile = "${config.xdg.stateHome}/penumbra/vscode/color-theme.json";
+  themeDir = "${config.xdg.stateHome}/penumbra/vscode";
+  themesRepo = toString config.programs.penumbra.sources.brittfred.path;
 
   communityTemplates = pkgs.fetchFromGitHub {
     owner = "noctalia-dev";
@@ -31,7 +35,8 @@ let
     installPhase = ''
       dir="$out/$installPrefix"
       mkdir -p "$dir/themes"
-      ln -s ${themeFile} "$dir/themes/penumbra.json"
+      ln -s ${themeDir}/color-theme.json "$dir/themes/penumbra.json"
+      ln -s ${themeDir}/base.json "$dir/themes/base.json"
       cat > "$dir/package.json" <<'JSON'
       {
         "name": "penumbra-theme",
@@ -121,13 +126,21 @@ in
     };
   };
 
-  programs.noctalia.settings.theme.templates.user.vscode = {
-    input_path = "${vscodeTemplate}";
-    output_path = themeFile;
+  programs.noctalia.settings.theme.templates.user = {
+    vscode_base = {
+      input_path = "${vscodeTemplate}";
+      output_path = "${themeDir}/base.json";
+    };
+    # After base.json: VS Code reloads when this one changes.
+    vscode = {
+      input_path = "${themesRepo}/templates/vscode.json";
+      output_path = "${themeDir}/color-theme.json";
+      index = 1;
+    };
   };
 
-  # Noctalia writes the theme file atomically, so its folder must exist.
+  # Noctalia writes the theme files atomically, so their folder must exist.
   home.activation.penumbraVscodeDir = config.lib.dag.entryAfter [ "writeBoundary" ] ''
-    run mkdir -p ${builtins.dirOf themeFile}
+    run mkdir -p ${themeDir}
   '';
 }

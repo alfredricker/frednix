@@ -107,7 +107,7 @@ in
       {
         match.app_id = "^com\\.mitchellh\\.ghostty$";
         default_scrolling_extent = 0.5;
-        opacity = 0.9;
+        opacity = 0.88;
       }
       {
         match.app_id = [
