@@ -49,8 +49,7 @@
 
   xdg.portal = {
     enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
-    config.common.default = "gnome";
+    extraPortals = [ pkgs.xdg-desktop-portal-gnome ]; # niri's backend
   };
 
   # Screen recording for Noctalia's screen_recorder plugin
