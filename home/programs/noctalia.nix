@@ -65,7 +65,16 @@
     #   noctalia/bitwarden: `/bw` in the launcher searches the vault and
     #   copies fields, through `bw serve` on 127.0.0.1:8087. Log in once
     #   from `/bw` -> Log in (personal API key), or `bw login` in a shell.
-    plugins.enabled = [ "noctalia/bitwarden" ];
+    #   noctalia/screen_recorder: records with gpu-screen-recorder (enabled
+    #   in system/programs.nix); its toggle is in the control center, and a
+    #   `noctalia/screen_recorder:recorder` bar widget can go in a bars file.
+    # The Settings GUI keeps its own list in ~/.local/state/noctalia/
+    # settings.toml, which wins over this one: also run
+    # `noctalia msg plugins enable <id>` once for a new plugin.
+    plugins.enabled = [
+      "noctalia/bitwarden"
+      "noctalia/screen_recorder"
+    ];
   };
 
   # Calendar: events come from Google (account added once in Noctalia

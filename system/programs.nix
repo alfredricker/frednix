@@ -53,6 +53,11 @@
     config.common.default = "gnome";
   };
 
+  # Screen recording for Noctalia's screen_recorder plugin
+  # (home/programs/noctalia.nix). The module also installs setcap wrappers so
+  # capturing the focused monitor works without a portal prompt.
+  programs.gpu-screen-recorder.enable = true;
+
   # Calendar files open Google Calendar (a Chromium app window, defined in
   # home/programs/noctalia.nix). Right-clicking a day in Noctalia's calendar
   # launches this, which is how events get added. Set here, in
