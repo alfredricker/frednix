@@ -60,6 +60,8 @@ in
       "Mod+F" = "spawn luciole";
       "Mod+D" = "spawn discordcanary";
       "Mod+Shift+4" = "spawn screenshot";
+      # Start/stop a screen recording (Noctalia's screen_recorder plugin)
+      "Mod+Shift+5" = noctalia "plugin noctalia/screen_recorder:service all toggle";
 
       # Windows (scrolling layout)
       "Mod+Equal" = "window-modify-primary-extent +0.1";
