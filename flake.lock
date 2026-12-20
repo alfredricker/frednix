@@ -329,22 +329,6 @@
         "type": "github"
       }
     },
-    "larp": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./flakes/larp",
-        "type": "path"
-      },
-      "original": {
-        "path": "./flakes/larp",
-        "type": "path"
-      },
-      "parent": []
-    },
     "lean4-nix": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -745,7 +729,6 @@
         "claude-code": "claude-code",
         "codex-cli": "codex-cli",
         "home-manager": "home-manager",
-        "larp": "larp",
         "lean4-nix": "lean4-nix",
         "musnix": "musnix",
         "niri-flake": "niri-flake",
@@ -755,7 +738,8 @@
         "penumbra": "penumbra",
         "sandhouse": "sandhouse",
         "stylix": "stylix",
-        "synkopa": "synkopa"
+        "synkopa": "synkopa",
+        "vodka": "vodka"
       }
     },
     "sandhouse": {
@@ -992,6 +976,22 @@
         "repo": "umbriel",
         "type": "github"
       }
+    },
+    "vodka": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./flakes/vodka",
+        "type": "path"
+      },
+      "original": {
+        "path": "./flakes/vodka",
+        "type": "path"
+      },
+      "parent": []
     },
     "xdg-desktop-portal-umbriel": {
       "inputs": {

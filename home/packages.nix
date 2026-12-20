@@ -40,7 +40,7 @@ in
     crosspipe # PipeWire patchbay for routing audio/MIDI
     audacity # audio editing and sampling
     synkopa # FL-style DAW (github:alfredricker/synkopa-flake)
-    larp # Xbox Series compat layer via Proton (flakes/larp): larp-setup, then larp <game.exe>
+    vodka # Xbox Series compat layer via Proton (flakes/vodka): vodka-setup, then vodka <game>
     # music production - plugins (Synkopa on Linux: VST3 instruments, VST3/LV2 effects)
     vital # wavetable synth, Serum-style
     surge-xt # hybrid synth + Surge XT Effects, large factory library

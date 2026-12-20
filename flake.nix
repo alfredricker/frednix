@@ -31,8 +31,8 @@
     antigravity-nix.inputs.nixpkgs.follows = "nixpkgs";
     synkopa.url = "github:alfredricker/synkopa-flake";
     synkopa.inputs.nixpkgs.follows = "nixpkgs";
-    larp.url = "path:./flakes/larp";
-    larp.inputs.nixpkgs.follows = "nixpkgs";
+    vodka.url = "path:./flakes/vodka";
+    vodka.inputs.nixpkgs.follows = "nixpkgs";
     lean4-nix.url = "github:lenianiva/lean4-nix";
     lean4-nix.inputs.nixpkgs.follows = "nixpkgs";
     agenix.url = "github:ryantm/agenix";
@@ -63,7 +63,7 @@
                 inputs.codex-cli.overlays.default
                 inputs.antigravity-nix.overlays.default
                 inputs.synkopa.overlays.default
-                inputs.larp.overlays.default
+                inputs.vodka.overlays.default
                 (final: prev: {
                   # Work around poetry 2.4.1 test failures on python 3.14 in
                   # nixos-unstable (test_executor.py assertion mismatches).
