@@ -4,17 +4,20 @@
 # desktop widgets) and penumbra, which switches themes at runtime.
 #
 # The shared base settings come from the brittfred flake (nix/home.nix in
-# brittfred-themes). Palette, bar, dock, desktop widgets, wallpaper, font and
-# the Umbriel window look come from the current theme in
-# ~/Projects/nix/brittfred-themes:
+# brittfred-themes). A theme is only a look (palette, light/dark, wallpaper,
+# font, how the bars and dock look), from ~/Projects/nix/brittfred-themes.
+# The window frame, bar contents, dock behaviour and desktop widgets are this
+# machine's (below, and Noctalia's edit mode for widgets: Mod+Shift+D):
 #   penumbra list                 themes
 #   penumbra apply cupertino      switch
-#   penumbra set frame mac        change one piece
+#   penumbra set palette <id>     change one piece of it
+#   penumbra set frame glass      another window style (kept across themes)
 #   penumbra list fonts           fonts (penumbra set font geist)
 #   penumbra current              what is applied
 # Settings-GUI changes (Mod+Comma) go to ~/.local/state/noctalia/settings.toml
-# and win over everything until the next theme change; keep them with
-# `penumbra capture`.
+# and win over this file. Look changes (bar/dock style, colors) last until the
+# next theme change (keep a look with `penumbra capture theme <name>`);
+# layout and behaviour changes stay.
 # Reference: https://docs.noctalia.dev/noctalia/
 {
   programs.penumbra = {
@@ -31,12 +34,8 @@
     };
     captureTo = "brittfred";
 
-    # Desktop widgets go here (Samsung LS27D39x).
-    monitor = {
-      name = "HDMI-A-3";
-      width = 1920;
-      height = 1080;
-    };
+    # Clean windows: thin borders, rounded corners, no title bars.
+    frame = "minimal";
 
     # ghostty.nix sets `theme = noctalia`, which this template writes.
     extraTemplates = [ "ghostty" ];
@@ -44,6 +43,33 @@
 
   programs.noctalia.settings = {
     weather.unit = "imperial"; # metric | imperial
+
+    # One bar along the top. The theme decides how it looks; what is on it
+    # is set here.
+    bar = {
+      order = [ "main" ];
+      main = {
+        position = "top";
+        start = [
+          "launcher"
+          "workspaces"
+          "media"
+        ];
+        center = [
+          "clock"
+          "weather"
+        ];
+        end = [
+          "tray"
+          "notifications"
+          "network"
+          "volume"
+          "penumbra/picker:button" # theme picker
+          "control-center"
+          "session"
+        ];
+      };
+    };
 
     # Chromium's toolbar color: the BrowserThemeColor policy, set to the
     # theme's surface color (the file is made writable in

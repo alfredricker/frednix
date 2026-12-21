@@ -2,8 +2,9 @@
 
 # Umbriel compositor: fred's binds, layout and app rules. The shared base
 # (Noctalia binds, media keys, workspaces, dialog rules) comes from the
-# brittfred flake (brittfred-themes/nix/home.nix), and the window look (borders, title bars, blur, animations)
-# from the current theme's frame, so neither is set here.
+# brittfred flake (brittfred-themes/nix/home.nix), and the window look
+# (borders, title bars, blur, animations) from the frame penumbra renders
+# (programs.penumbra.frame in noctalia.nix), so neither is set here.
 # Written to ~/.config/umbriel/config.toml; changes apply live on save.
 # Reference: https://docs.noctalia.dev/umbriel/
 # Check a running config with `umbriel config validate`, list windows (to find
