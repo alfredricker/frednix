@@ -13,7 +13,7 @@
       # Group albums by directory (like Jellyfin did) instead of by tags, so
       # tracks with inconsistent album artist/date tags don't split an album.
       PID.Album = "folder";
-      # Listen on all interfaces; the firewall below only lets Tailscale in.
+      # Listen on all interfaces; the firewall (network.nix) only lets Tailscale in.
       Address = "0.0.0.0";
       Port = 4533;
     };
@@ -22,7 +22,4 @@
   # The module sets ProtectHome=true, which hides /home entirely and drops the
   # music folder bind mount. "tmpfs" hides /home but still allows the bind.
   systemd.services.navidrome.serviceConfig.ProtectHome = lib.mkForce "tmpfs";
-
-  # Reachable from your phone over Tailscale, not from the LAN or internet.
-  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4533 ];
 }

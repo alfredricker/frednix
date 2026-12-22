@@ -15,6 +15,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./boot.nix
+    ./network.nix
     ./programs.nix
     ./programs/steam.nix
     ./navidrome.nix
@@ -86,11 +87,6 @@
         variant = "";
       };
     };
-    # TAILSCALE SERVER
-    tailscale = {
-      enable = true;
-      extraSetFlags = [ "--operator=fred" ];
-    };
     # AUDIO
     pipewire = {
       enable = true;
@@ -105,13 +101,7 @@
     # MISC
     gvfs.enable = true; # allow trash, mounting, etc
     tumbler.enable = true; # generate image thumbnails
-    openssh.enable = true;
-    mullvad-vpn.enable = true;
   };
-
-  # Don't autostart mullvad-daemon at boot; it's started on-demand by the
-  # `mullvad` fish wrapper (which also stops tailscaled to avoid routing conflicts).
-  systemd.services.mullvad-daemon.wantedBy = lib.mkForce [ ];
 
   # --- HARDWARE SETTINGS ---
   hardware.enableRedistributableFirmware = true;
@@ -132,14 +122,6 @@
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
-
-  # --- NETWORKING ---
-  # -- network hostname --
-  networking.hostName = "nixos"; # Define your hostname.
-  # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
   # Set your time zone (fallback; automatic-timezoned overrides this based on location).
   time.timeZone = lib.mkDefault "America/Los_Angeles";
