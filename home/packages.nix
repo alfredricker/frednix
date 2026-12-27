@@ -30,6 +30,7 @@ in
     # gaming
     modrinth-app # minecraft modding launcher
     jdk25 # java lib for minecraft on nix
+    eden # switch emulator
 
     # music
     picard # metadata gui
