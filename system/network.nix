@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 
 {
   networking = {
@@ -18,11 +18,8 @@
       enable = true;
       extraSetFlags = [ "--operator=fred" ];
     };
+    # Lets Tailscale (MagicDNS, exit nodes) and NetworkManager share DNS cleanly.
+    resolved.enable = true;
     openssh.enable = true;
-    mullvad-vpn.enable = true;
   };
-
-  # Don't autostart mullvad-daemon at boot; it's started on-demand by the
-  # `mullvad` fish wrapper (which also stops tailscaled to avoid routing conflicts).
-  systemd.services.mullvad-daemon.wantedBy = lib.mkForce [ ];
 }
