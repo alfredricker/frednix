@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   screenshot = pkgs.writeShellScriptBin "screenshot" ''
@@ -23,6 +28,7 @@ in
     slack
     bitwarden-desktop # password manager
     signal-desktop # messenger
+    localsend # local file sharing
 
     # tor
     tor-browser
