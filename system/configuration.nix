@@ -18,6 +18,7 @@
     ./network.nix
     ./programs.nix
     ./programs/steam.nix
+    ./programs/sunshine.nix
     ./navidrome.nix
     inputs.musnix.nixosModules.musnix
   ];
