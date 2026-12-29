@@ -47,7 +47,7 @@ in
     crosspipe # PipeWire patchbay for routing audio/MIDI
     audacity # audio editing and sampling
     synkopa # FL-style DAW (github:alfredricker/synkopa-flake)
-    vodka # Xbox Series compat layer via Proton (flakes/vodka): vodka-setup, then vodka <game>
+    pengvin # PengVIn (Radicle): pengvin gui
     # music production - plugins (Synkopa on Linux: VST3 instruments, VST3/LV2 effects)
     vital # wavetable synth, Serum-style
     surge-xt # hybrid synth + Surge XT Effects, large factory library
@@ -114,7 +114,6 @@ in
     pulsemixer # pipewire/pulseaudio tui mixer
 
     # python
-    poetry
     python3
     uv
 

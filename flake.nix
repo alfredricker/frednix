@@ -31,8 +31,10 @@
     antigravity-nix.inputs.nixpkgs.follows = "nixpkgs";
     synkopa.url = "github:alfredricker/synkopa-flake";
     synkopa.inputs.nixpkgs.follows = "nixpkgs";
-    vodka.url = "path:./flakes/vodka";
-    vodka.inputs.nixpkgs.follows = "nixpkgs";
+    # PengVIn lives on Radicle (rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b); this is a
+    # seed node's plain git mirror of it, so no Radicle node is needed here.
+    pengvin.url = "git+https://oak.radicle.garden/z2K8fticzSEZb5PF9YDFk2GHY3V3b.git?ref=main";
+    pengvin.inputs.nixpkgs.follows = "nixpkgs";
     lean4-nix.url = "github:lenianiva/lean4-nix";
     lean4-nix.inputs.nixpkgs.follows = "nixpkgs";
     agenix.url = "github:ryantm/agenix";
@@ -63,16 +65,60 @@
                 inputs.codex-cli.overlays.default
                 inputs.antigravity-nix.overlays.default
                 inputs.synkopa.overlays.default
-                inputs.vodka.overlays.default
                 (final: prev: {
-                  # Work around poetry 2.4.1 test failures on python 3.14 in
-                  # nixos-unstable (test_executor.py assertion mismatches).
-                  poetry = prev.poetry.overridePythonAttrs (old: {
-                    disabledTests = (old.disabledTests or [ ]) ++ [
-                      "test_execute_executes_a_batch_of_operations"
-                      "test_execute_prints_warning_for_yanked_package"
+                  # Upstream's flake has no overlay, and its menu entry only
+                  # comes from its own installer, so add both here.
+                  pengvin = final.symlinkJoin {
+                    inherit (inputs.pengvin.packages.x86_64-linux.pengvin) name meta;
+                    paths = [
+                      # It only looks for NVIDIA's Vulkan driver in /etc and /usr.
+                      (inputs.pengvin.packages.x86_64-linux.pengvin.overrideAttrs (old: {
+                        postPatch = (old.postPatch or "") + ''
+                          substituteInPlace apps/pengvin/src/run/driver.rs --replace-fail \
+                            '"/usr/local/share/vulkan/icd.d"' '"/run/opengl-driver/share/vulkan/icd.d"'
+                        '';
+                      }))
+                      (final.makeDesktopItem {
+                        name = "pengvin";
+                        desktopName = "PengVIn";
+                        exec = "pengvin gui";
+                        icon = "pengvin";
+                        startupWMClass = "pengvin";
+                        categories = [ "Game" ];
+                      })
                     ];
+                    postBuild = ''
+                      for size in 256 512; do
+                        install -Dm644 ${inputs.pengvin}/crates/pengvin-gui/assets/icon-$size.png \
+                          $out/share/icons/hicolor/''${size}x$size/apps/pengvin.png
+                      done
+                    '';
+                  };
+                  # turbo (needed to build modrinth-app) uses `box` patterns, which
+                  # rust 1.100 removed; `deref!` is the replacement. Drop this once
+                  # nixpkgs' turbo builds again (it fails here if turbo changes).
+                  turbo-unwrapped = prev.turbo-unwrapped.overrideAttrs (old: {
+                    postPatch = (old.postPatch or "") + ''
+                      substituteInPlace crates/turborepo-{cache,lsp}/src/lib.rs \
+                        --replace-fail 'feature(box_patterns)' 'feature(deref_patterns)'
+                      substituteInPlace crates/turborepo-cache/src/multiplexer.rs --replace-fail \
+                        'box turborepo_api_client::Error::CacheDisabled { .. }' \
+                        'deref!(turborepo_api_client::Error::CacheDisabled { .. })'
+                      substituteInPlace crates/turborepo-lsp/src/lib.rs --replace-fail \
+                        'box DaemonError::VersionMismatch(message)' \
+                        'deref!(DaemonError::VersionMismatch(message))'
+                    '';
                   });
+                  # nixpkgs' pname doesn't match the name in the package's own
+                  # metadata, which fails the build (needed by beets). Drop this
+                  # once nixpkgs renames it.
+                  pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+                    (pyFinal: pyPrev: {
+                      discogs-client = pyPrev.discogs-client.overridePythonAttrs {
+                        pname = "python3-discogs-client";
+                      };
+                    })
+                  ];
                 })
               ];
             }
