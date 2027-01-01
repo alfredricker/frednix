@@ -16,6 +16,7 @@
     ./programs/yabridge.nix
     ./programs/splice.nix
     ./programs/pengvin.nix
+    ./programs/eden.nix
   ];
 
   home.username = "fred";
