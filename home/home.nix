@@ -15,6 +15,7 @@
     ./programs/fl-studio.nix
     ./programs/yabridge.nix
     ./programs/splice.nix
+    ./programs/pengvin.nix
   ];
 
   home.username = "fred";

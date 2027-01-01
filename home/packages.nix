@@ -47,7 +47,6 @@ in
     crosspipe # PipeWire patchbay for routing audio/MIDI
     audacity # audio editing and sampling
     synkopa # FL-style DAW (github:alfredricker/synkopa-flake)
-    pengvin # PengVIn (Radicle): pengvin gui
     # music production - plugins (Synkopa on Linux: VST3 instruments, VST3/LV2 effects)
     vital # wavetable synth, Serum-style
     surge-xt # hybrid synth + Surge XT Effects, large factory library

@@ -66,34 +66,6 @@
                 inputs.antigravity-nix.overlays.default
                 inputs.synkopa.overlays.default
                 (final: prev: {
-                  # Upstream's flake has no overlay, and its menu entry only
-                  # comes from its own installer, so add both here.
-                  pengvin = final.symlinkJoin {
-                    inherit (inputs.pengvin.packages.x86_64-linux.pengvin) name meta;
-                    paths = [
-                      # It only looks for NVIDIA's Vulkan driver in /etc and /usr.
-                      (inputs.pengvin.packages.x86_64-linux.pengvin.overrideAttrs (old: {
-                        postPatch = (old.postPatch or "") + ''
-                          substituteInPlace apps/pengvin/src/run/driver.rs --replace-fail \
-                            '"/usr/local/share/vulkan/icd.d"' '"/run/opengl-driver/share/vulkan/icd.d"'
-                        '';
-                      }))
-                      (final.makeDesktopItem {
-                        name = "pengvin";
-                        desktopName = "PengVIn";
-                        exec = "pengvin gui";
-                        icon = "pengvin";
-                        startupWMClass = "pengvin";
-                        categories = [ "Game" ];
-                      })
-                    ];
-                    postBuild = ''
-                      for size in 256 512; do
-                        install -Dm644 ${inputs.pengvin}/crates/pengvin-gui/assets/icon-$size.png \
-                          $out/share/icons/hicolor/''${size}x$size/apps/pengvin.png
-                      done
-                    '';
-                  };
                   # turbo (needed to build modrinth-app) uses `box` patterns, which
                   # rust 1.100 removed; `deref!` is the replacement. Drop this once
                   # nixpkgs' turbo builds again (it fails here if turbo changes).
