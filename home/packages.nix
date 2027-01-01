@@ -106,6 +106,7 @@ in
     unrar
     android-tools
     gh # github cli
+    typst # pdf utility (also used in sandhouse)
 
     # tui tools
     fastfetch
