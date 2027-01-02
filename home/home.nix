@@ -16,6 +16,7 @@
     ./programs/yabridge.nix
     ./programs/splice.nix
     ./programs/pengvin.nix
+    ./programs/brightdata.nix
     ./programs/eden.nix
   ];
 

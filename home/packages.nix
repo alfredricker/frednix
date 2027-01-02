@@ -66,7 +66,6 @@ in
     poppler-utils # allows reading of pdf files
     # agent cli that can connect to openrouter
     opencode
-    bdata # brightdatacli
 
     # gaming
     umu-launcher
