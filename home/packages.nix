@@ -66,6 +66,7 @@ in
     poppler-utils # allows reading of pdf files
     # agent cli that can connect to openrouter
     opencode
+    bdata # brightdatacli
 
     # gaming
     umu-launcher
@@ -106,7 +107,6 @@ in
     unrar
     android-tools
     gh # github cli
-    typst # pdf utility (also used in sandhouse)
 
     # tui tools
     fastfetch
